@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luis Fernando Riascos Martínez</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #4A00E0;
+            --secondary-color: #8E2DE2;
+            --accent-color: #00C9FF;
+            --success-color: #00D27F;
+            --warning-color: #FFB347;
+            --danger-color: #FF416C;
+            --light-color: #F8F9FF;
+            --dark-color: #1A1A2E;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            background-attachment: fixed;
+            color: var(--light-color);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Partículas de fondo animadas */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-1000px) rotate(720deg); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(26, 26, 46, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Cabecera con efecto neón */
+        header {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-25px, -25px) rotate(360deg); }
+        }
+
+        .student-info {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px 25px;
+            border-radius: 15px;
+            font-size: 15px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+        }
+
+        .student-info::before {
+            content: '👨‍🎓';
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            color: white;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 2;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--accent-color);
+            color: var(--dark-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin: 10px 5px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .main-content {
+            display: flex;
+            min-height: 700px;
+        }
+
+        .calculator-section {
+            flex: 1;
+            padding: 40px;
+            background: rgba(40, 40, 60, 0.7);
+            position: relative;
+        }
+
+        .calculator-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-color), var(--success-color));
+        }
+
+        .info-section {
+            flex: 1;
+            padding: 40px;
+            background: rgba(30, 30, 50, 0.9);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tabs-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 18px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: var(--light-color);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .tab-btn:hover::before {
+            left: 100%;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(142, 45, 226, 0.4);
+        }
+
+        .tab-btn i {
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .figures-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .figure-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .figure-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--accent-color);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .figure-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .figure-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .figure-card.active {
+            background: rgba(0, 201, 255, 0.15);
+            border-color: var(--accent-color);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 201, 255, 0.2);
+        }
+
+        .figure-card.active::before {
+            transform: scaleX(1);
+        }
+
+        .figure-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .figure-name {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .input-container {
+            background: rgba(20, 20, 40, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--accent-color);
+            font-size: 1.1em;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            padding: 18px 20px 18px 50px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 0 3px rgba(0, 201, 255, 0.2);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-color);
+            font-size: 18px;
+        }
+
+        .unit-badge {
+            display: inline-block;
+            background: rgba(0, 201, 255, 0.2);
+            color: var(--accent-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-left: 15px;
+            border: 1px solid rgba(0, 201, 255, 0.3);
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(135deg, var(--success-color), #00B46E);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 212, 127, 0.4);
+            background: linear-gradient(135deg, #00E68A, #00B46E);
+        }
+
+        .calculate-btn:active {
+            transform: translateY(-2px);
+        }
+
+        .results-container {
+            background: rgba(20, 20, 40, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .result-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(5px);
+        }
+
+        .result-label {
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .result-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-shadow: 0 0 10px rgba(0, 201, 255, 0.5);
+        }
+
+        .result-unit {
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.7);
+            margin-left: 5px;
+        }
+
+        .explanation-content {
+            flex: 1;
+            overflow-y: auto;
+            max-height: 500px;
+            padding-right: 10px;
+        }
+
+        .explanation-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .explanation-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .explanation-content::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 10px;
+        }
+
+        .formula-display {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 5px solid var(--warning-color);
+        }
+
+        .formula {
+            font-family: 'Courier New', monospace;
+            font-size: 1.8em;
+            color: var(--warning-color);
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            margin: 15px 0;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 179, 71, 0.3);
+        }
+
+        .variables-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .variable-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .variable-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .variable-name {
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+        }
+
+        .variable-value {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .footer-item {
+            margin: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .figures-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2em;
+            }
+            
+            .student-info {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-bottom: 20px;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .figures-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .tabs-container {
+                flex-direction: column;
+            }
+            
+            .tab-btn {
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .figures-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .calculator-section, .info-section {
+                padding: 25px;
+            }
+        }
+
+        /* Efectos especiales */
+        .glow {
+            text-shadow: 0 0 10px currentColor;
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas de fondo -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <header>
+            <div class="student-info">
+                <strong>Luis Fernando Riascos Martínez</strong><br>
+                SENA: Servicio Nacional de Aprendizaje
+            </div>
+            <h1><i class="fas fa-calculator"></i> Calculadora Geométrica </h1>
+            <p class="subtitle"> Cálculo de áreas y volúmenes con explicaciones paso a paso</p>
+            <div class="badge floating"><i class="fas fa-star"></i> Interactivo</div>
+            <div class="badge floating" style="animation-delay: 0.5s"><i class="fas fa-shapes"></i> Figuras Planas</div>
+            <div class="badge floating" style="animation-delay: 1s"><i class="fas fa-cube"></i> Sólidos Geométricos</div>
+        </header>
+
+        <div class="main-content">
+            <!-- Sección de Calculadora -->
+            <section class="calculator-section">
+                <div class="tabs-container">
+                    <button class="tab-btn active" onclick="switchTab('areas')">
+                        <i class="fas fa-shapes"></i> Figuras Planas
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('volumenes')">
+                        <i class="fas fa-cube"></i> Sólidos Geométricos
+                    </button>
+                </div>
+
+                <!-- Figuras Planas -->
+                <div id="areas-tab" class="tab-content">
+                    <h3 style="margin-bottom: 25px; color: var(--accent-color);">Selecciona una Figura Plana</h3>
+                    
+                    <div class="figures-grid">
+                        <div class="figure-card active" onclick="selectFigure('cuadrado')">
+                            <div class="figure-icon">
+                                <i class="fas fa-square-full" style="color: #00C9FF;"></i>
+                            </div>
+                            <div class="figure-name">Cuadrado</div>
+                        </div>
+                        
+                        <div class="figure-card" onclick="selectFigure('rectangulo')">
+                            <div class="figure-icon">
+                                <i class="fas fa-square" style="color: #FFB347;"></i>
+                            </div>
+                            <div class="figure-name">Rectángulo</div>
+                        </div>
+                        
+                        <div class="figure-card" onclick="selectFigure('triangulo')">
+                            <div class="figure-icon">
+                                <i class="fas fa-play" style="color: #FF416C;"></i>
+                            </div>
+                            <div class="figure-name">Triángulo</div>
+                        </div>
+                        
+                        <div class="figure-card" onclick="selectFigure('circulo')">
+                            <div class="figure-icon">
+                                <i class="fas fa-circle" style="color: #00D27F;"></i>
+                            </div>
+                            <div class="figure-name">Círculo</div>
+                        </div>
+                        
+                        <div class="figure-card" onclick="selectFigure('trapecio')">
+                            <div class="figure-icon">
+                                <i class="fas fa-shapes" style="color: #8E2DE2;"></i>
+                            </div>
+                            <div class="figure-name">Trapecio</div>
+                        </div>
+                    </div>
+
+                    <div class="input-container">
+                        <h3 id="figure-title" style="color: var(--accent-color); margin-bottom: 25px;">Cuadrado</h3>
+                        <div id="input-fields">
+                            <!-- Campos dinámicos se cargan aquí -->
+                        </div>
+                    </div>
+
+                    <button class="calculate-btn" onclick="calculate()">
+                        <i class="fas fa-calculator"></i> CALCULAR ÁREA Y PERÍMETRO
+                    </button>
+
+                    <div id="results" class="results-container">
+                        <div class="results-header">
+                            <h3 style="color: var(--success-color);"><i class="fas fa-chart-pie"></i> Resultados</h3>
+                        </div>
+                        
+                        <div id="results-content">
+                            <!-- Resultados dinámicos -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sólidos Geométricos -->
+                <div id="volumenes-tab" class="tab-content" style="display: none;">
+                    <h3 style="margin-bottom: 25px; color: var(--accent-color);">Selecciona un Sólido Geométrico</h3>
+                    
+                    <div class="figures-grid">
+                        <div class="figure-card active" onclick="selectSolid('cubo')">
+                            <div class="figure-icon">
+                                <i class="fas fa-cube" style="color: #00C9FF;"></i>
+                            </div>
+                            <div class="figure-name">Cubo</div>
+                        </div>
+                        
+                        <div class="figure-card" onclick="selectSolid('esfera')">
+                            <div class="figure-icon">
+                                <i class="fas fa-globe-americas" style="color: #FFB347;"></i>
+                            </div>
+                            <div class="figure-name">Esfera</div>
+                        </div>
+                        
+                        <div class="figure-card" onclick="selectSolid('cilindro')">
+                            <div class="figure-icon">
+                                <i class="fas fa-drum" style="color: #FF416C;"></i>
+                            </div>
+                            <div class="figure-name">Cilindro</div>
+                        </div>
+                        
+                        <div class="figure-card" onclick="selectSolid('cono')">
+                            <div class="figure-icon">
+                                <i class="fas fa-cone" style="color: #00D27F;"></i>
+                            </div>
+                            <div class="figure-name">Cono</div>
+                        </div>
+                        
+                        <div class="figure-card" onclick="selectSolid('piramide')">
+                            <div class="figure-icon">
+                                <i class="fas fa-mountain" style="color: #8E2DE2;"></i>
+                            </div>
+                            <div class="figure-name">Pirámide</div>
+                        </div>
+                    </div>
+
+                    <div class="input-container">
+                        <h3 id="solid-title" style="color: var(--accent-color); margin-bottom: 25px;">Cubo</h3>
+                        <div id="solid-input-fields">
+                            <!-- Campos dinámicos se cargan aquí -->
+                        </div>
+                    </div>
+
+                    <button class="calculate-btn" onclick="calculateSolid()">
+                        <i class="fas fa-weight-hanging"></i> CALCULAR VOLUMEN Y ÁREA
+                    </button>
+
+                    <div id="solid-results" class="results-container">
+                        <div class="results-header">
+                            <h3 style="color: var(--success-color);"><i class="fas fa-chart-bar"></i> Resultados</h3>
+                        </div>
+                        
+                        <div id="solid-results-content">
+                            <!-- Resultados dinámicos -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Información y Explicación -->
+            <section class="info-section">
+                <h3 style="color: var(--accent-color); margin-bottom: 25px;">
+                    <i class="fas fa-graduation-cap"></i> Explicación Paso a Paso
+                </h3>
+                
+                <div class="explanation-content" id="explanation-content">
+                    <div style="text-align: center; padding: 40px 20px;">
+                        <i class="fas fa-mouse-pointer" style="font-size: 60px; color: var(--accent-color); margin-bottom: 20px;"></i>
+                        <h4 style="color: var(--accent-color); margin-bottom: 15px;">Selecciona una figura</h4>
+                        <p>Haz clic en cualquier figura de la izquierda para ver su explicación detallada, fórmula y proceso de cálculo.</p>
+                    </div>
+                </div>
+                
+                <div class="formula-display">
+                    <h4 style="color: var(--warning-color); margin-bottom: 15px;">
+                        <i class="fas fa-square-root-alt"></i> Fórmula Matemática
+                    </h4>
+                    <div id="formula" class="formula">A = l²</div>
+                    <div id="formula-explanation" style="line-height: 1.6;">
+                        <p>Selecciona una figura para ver la explicación de la fórmula.</p>
+                    </div>
+                </div>
+                
+                <div class="variables-container" id="variables-container">
+                    <!-- Variables dinámicas -->
+                </div>
+                
+                <div id="calculation-steps">
+                    <!-- Pasos de cálculo dinámicos -->
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p style="font-size: 1.2em; margin-bottom: 15px;">🔬 <strong>Calculadora Geométrica Interactiva</strong></p>
+            <p style="margin-bottom: 10px;">👨‍🎓 <strong>Estudiante:</strong> Luis Fernando Riascos Martínez</p>
+            
+            
+            <div class="footer-info">
+                <div class="footer-item">
+                    <i class="fas fa-shapes"></i> 5 Figuras Planas
+                </div>
+                <div class="footer-item">
+                    <i class="fas fa-cube"></i> 5 Sólidos Geométricos
+                </div>
+                <div class="footer-item">
+                    <i class="fas fa-calculator"></i> Cálculos Interactivos
+                </div>
+                <div class="footer-item">
+                    <i class="fas fa-chart-line"></i> Explicaciones Detalladas
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Datos de las figuras y sólidos
+        const figuresData = {
+            cuadrado: {
+                name: 'Cuadrado',
+                icon: 'fas fa-square-full',
+                color: '#00C9FF',
+                inputs: [
+                    { id: 'lado', label: 'Lado', icon: 'fas fa-ruler', unit: 'unidades', default: 10 }
+                ],
+                formula: 'A = l²',
+                explanation: 'El área de un cuadrado se calcula elevando al cuadrado la longitud de uno de sus lados. Esta fórmula proviene de multiplicar lado por lado.',
+                calculate: (inputs) => {
+                    const l = parseFloat(inputs.lado);
+                    return {
+                        area: l * l,
+                        perimetro: 4 * l,
+                        steps: [
+                            `Identificamos que todos los lados miden: l = ${l} unidades`,
+                            `Aplicamos la fórmula del área: A = l × l`,
+                            `Sustituimos: A = ${l} × ${l}`,
+                            `Calculamos: A = ${(l*l).toFixed(2)} unidades²`,
+                            `Para el perímetro: P = 4 × l`,
+                            `Sustituimos: P = 4 × ${l}`,
+                            `Calculamos: P = ${(4*l).toFixed(2)} unidades`
+                        ]
+                    };
+                }
+            },
+            rectangulo: {
+                name: 'Rectángulo',
+                icon: 'fas fa-square',
+                color: '#FFB347',
+                inputs: [
+                    { id: 'base', label: 'Base', icon: 'fas fa-ruler-horizontal', unit: 'unidades', default: 12 },
+                    { id: 'altura', label: 'Altura', icon: 'fas fa-ruler-vertical', unit: 'unidades', default: 8 }
+                ],
+                formula: 'A = b × h',
+                explanation: 'El área de un rectángulo es el producto de su base por su altura. Esta fórmula representa cuántas unidades cuadradas caben dentro del rectángulo.',
+                calculate: (inputs) => {
+                    const b = parseFloat(inputs.base);
+                    const h = parseFloat(inputs.altura);
+                    return {
+                        area: b * h,
+                        perimetro: 2 * (b + h),
+                        steps: [
+                            `Identificamos las medidas: base = ${b}, altura = ${h}`,
+                            `Aplicamos la fórmula del área: A = base × altura`,
+                            `Sustituimos: A = ${b} × ${h}`,
+                            `Calculamos: A = ${(b*h).toFixed(2)} unidades²`,
+                            `Para el perímetro: P = 2 × (base + altura)`,
+                            `Sustituimos: P = 2 × (${b} + ${h})`,
+                            `Calculamos: P = ${(2*(b+h)).toFixed(2)} unidades`
+                        ]
+                    };
+                }
+            },
+            triangulo: {
+                name: 'Triángulo',
+                icon: 'fas fa-play',
+                color: '#FF416C',
+                inputs: [
+                    { id: 'base', label: 'Base', icon: 'fas fa-ruler-horizontal', unit: 'unidades', default: 10 },
+                    { id: 'altura', label: 'Altura', icon: 'fas fa-mountain', unit: 'unidades', default: 6 }
+                ],
+                formula: 'A = (b × h) ÷ 2',
+                explanation: 'El área de un triángulo es igual a la mitad del producto de su base por su altura. Esto se debe a que un triángulo es la mitad de un rectángulo con la misma base y altura.',
+                calculate: (inputs) => {
+                    const b = parseFloat(inputs.base);
+                    const h = parseFloat(inputs.altura);
+                    return {
+                        area: (b * h) / 2,
+                        perimetro: null,
+                        steps: [
+                            `Identificamos: base = ${b}, altura = ${h}`,
+                            `Aplicamos la fórmula: A = (base × altura) ÷ 2`,
+                            `Sustituimos: A = (${b} × ${h}) ÷ 2`,
+                            `Calculamos: ${b} × ${h} = ${(b*h).toFixed(2)}`,
+                            `Dividimos entre 2: ${(b*h).toFixed(2)} ÷ 2 = ${((b*h)/2).toFixed(2)}`,
+                            `Resultado: A = ${((b*h)/2).toFixed(2)} unidades²`
+                        ]
+                    };
+                }
+            },
+            circulo: {
+                name: 'Círculo',
+                icon: 'fas fa-circle',
+                color: '#00D27F',
+                inputs: [
+                    { id: 'radio', label: 'Radio', icon: 'fas fa-dot-circle', unit: 'unidades', default: 7 }
+                ],
+                formula: 'A = π × r²',
+                explanation: 'El área de un círculo es igual a π (aproximadamente 3.1416) multiplicado por el radio al cuadrado. π es una constante que representa la relación entre la circunferencia y el diámetro.',
+                calculate: (inputs) => {
+                    const r = parseFloat(inputs.radio);
+                    return {
+                        area: Math.PI * r * r,
+                        perimetro: 2 * Math.PI * r,
+                        steps: [
+                            `Identificamos: radio = ${r}`,
+                            `Aplicamos la fórmula: A = π × radio²`,
+                            `Sustituimos: A = ${Math.PI.toFixed(4)} × ${r}²`,
+                            `Calculamos ${r}² = ${(r*r).toFixed(2)}`,
+                            `Multiplicamos: ${Math.PI.toFixed(4)} × ${(r*r).toFixed(2)}`,
+                            `Resultado: A = ${(Math.PI*r*r).toFixed(2)} unidades²`,
+                            `Para la circunferencia: C = 2 × π × radio`,
+                            `C = 2 × ${Math.PI.toFixed(4)} × ${r} = ${(2*Math.PI*r).toFixed(2)} unidades`
+                        ]
+                    };
+                }
+            },
+            trapecio: {
+                name: 'Trapecio',
+                icon: 'fas fa-shapes',
+                color: '#8E2DE2',
+                inputs: [
+                    { id: 'base_mayor', label: 'Base Mayor (B)', icon: 'fas fa-long-arrow-alt-right', unit: 'unidades', default: 12 },
+                    { id: 'base_menor', label: 'Base Menor (b)', icon: 'fas fa-long-arrow-alt-right', unit: 'unidades', default: 8 },
+                    { id: 'altura', label: 'Altura (h)', icon: 'fas fa-arrows-alt-v', unit: 'unidades', default: 5 },
+                    { id: 'lado1', label: 'Lado c', icon: 'fas fa-ruler', unit: 'unidades', default: 6 },
+                    { id: 'lado2', label: 'Lado d', icon: 'fas fa-ruler', unit: 'unidades', default: 6 }
+                ],
+                formula: 'A = [(B + b) × h] ÷ 2',
+                explanation: 'El área de un trapecio es igual a la semisuma de sus bases multiplicada por la altura. Esta fórmula promedia las dos bases para "convertir" el trapecio en un rectángulo equivalente.',
+                calculate: (inputs) => {
+                    const B = parseFloat(inputs.base_mayor);
+                    const b = parseFloat(inputs.base_menor);
+                    const h = parseFloat(inputs.altura);
+                    const c = parseFloat(inputs.lado1);
+                    const d = parseFloat(inputs.lado2);
+                    
+                    return {
+                        area: ((B + b) * h) / 2,
+                        perimetro: B + b + c + d,
+                        steps: [
+                            `Identificamos: Base Mayor = ${B}, Base Menor = ${b}, Altura = ${h}`,
+                            `Aplicamos la fórmula: A = [(B + b) × h] ÷ 2`,
+                            `Sumamos las bases: ${B} + ${b} = ${(B+b).toFixed(2)}`,
+                            `Multiplicamos por altura: ${(B+b).toFixed(2)} × ${h} = ${((B+b)*h).toFixed(2)}`,
+                            `Dividimos entre 2: ${((B+b)*h).toFixed(2)} ÷ 2 = ${(((B+b)*h)/2).toFixed(2)}`,
+                            `Resultado: A = ${(((B+b)*h)/2).toFixed(2)} unidades²`,
+                            `Para el perímetro: P = B + b + c + d = ${B} + ${b} + ${c} + ${d} = ${(B+b+c+d).toFixed(2)} unidades`
+                        ]
+                    };
+                }
+            }
+        };
+
+        const solidsData = {
+            cubo: {
+                name: 'Cubo',
+                icon: 'fas fa-cube',
+                color: '#00C9FF',
+                inputs: [
+                    { id: 'arista', label: 'Arista', icon: 'fas fa-ruler', unit: 'unidades', default: 5 }
+                ],
+                formula: 'V = a³',
+                explanation: 'El volumen de un cubo es igual a la arista elevada al cubo (multiplicada por sí misma tres veces). El cubo es el único sólido regular con todas sus caras cuadradas iguales.',
+                calculate: (inputs) => {
+                    const a = parseFloat(inputs.arista);
+                    return {
+                        volumen: Math.pow(a, 3),
+                        areaSuperficial: 6 * Math.pow(a, 2),
+                        steps: [
+                            `Identificamos: arista = ${a} unidades`,
+                            `Aplicamos la fórmula: V = arista³`,
+                            `Sustituimos: V = ${a} × ${a} × ${a}`,
+                            `Calculamos: V = ${(a*a*a).toFixed(2)} unidades³`,
+                            `Para el área superficial: AS = 6 × arista²`,
+                            `Calculamos arista²: ${a}² = ${(a*a).toFixed(2)}`,
+                            `Multiplicamos: 6 × ${(a*a).toFixed(2)} = ${(6*a*a).toFixed(2)}`,
+                            `Resultado: AS = ${(6*a*a).toFixed(2)} unidades²`
+                        ]
+                    };
+                }
+            },
+            esfera: {
+                name: 'Esfera',
+                icon: 'fas fa-globe-americas',
+                color: '#FFB347',
+                inputs: [
+                    { id: 'radio', label: 'Radio', icon: 'fas fa-dot-circle', unit: 'unidades', default: 7 }
+                ],
+                formula: 'V = (4/3) × π × r³',
+                explanation: 'El volumen de una esfera es igual a cuatro tercios de π por el radio al cubo. Esta fórmula fue descubierta por Arquímedes y es fundamental en geometría tridimensional.',
+                calculate: (inputs) => {
+                    const r = parseFloat(inputs.radio);
+                    return {
+                        volumen: (4/3) * Math.PI * Math.pow(r, 3),
+                        areaSuperficial: 4 * Math.PI * Math.pow(r, 2),
+                        steps: [
+                            `Identificamos: radio = ${r} unidades`,
+                            `Aplicamos la fórmula: V = (4/3) × π × radio³`,
+                            `Calculamos radio³: ${r}³ = ${Math.pow(r, 3).toFixed(2)}`,
+                            `Multiplicamos: (4/3) × ${Math.PI.toFixed(4)} × ${Math.pow(r, 3).toFixed(2)}`,
+                            `(4/3) = 1.3333, entonces: 1.3333 × ${Math.PI.toFixed(4)} = ${(1.3333*Math.PI).toFixed(4)}`,
+                            `Multiplicamos: ${(1.3333*Math.PI).toFixed(4)} × ${Math.pow(r, 3).toFixed(2)}`,
+                            `Resultado: V = ${((4/3)*Math.PI*Math.pow(r, 3)).toFixed(2)} unidades³`,
+                            `Área superficial: AS = 4 × π × radio² = ${(4*Math.PI*Math.pow(r, 2)).toFixed(2)} unidades²`
+                        ]
+                    };
+                }
+            },
+            cilindro: {
+                name: 'Cilindro',
+                icon: 'fas fa-drum',
+                color: '#FF416C',
+                inputs: [
+                    { id: 'radio', label: 'Radio', icon: 'fas fa-circle', unit: 'unidades', default: 4 },
+                    { id: 'altura', label: 'Altura', icon: 'fas fa-arrows-alt-v', unit: 'unidades', default: 10 }
+                ],
+                formula: 'V = π × r² × h',
+                explanation: 'El volumen de un cilindro es igual a π por el radio al cuadrado por la altura. Esto es análogo al área del círculo de la base multiplicada por la altura.',
+                calculate: (inputs) => {
+                    const r = parseFloat(inputs.radio);
+                    const h = parseFloat(inputs.altura);
+                    return {
+                        volumen: Math.PI * Math.pow(r, 2) * h,
+                        areaSuperficial: 2 * Math.PI * r * (r + h),
+                        steps: [
+                            `Identificamos: radio = ${r}, altura = ${h}`,
+                            `Aplicamos la fórmula: V = π × radio² × altura`,
+                            `Calculamos radio²: ${r}² = ${Math.pow(r, 2).toFixed(2)}`,
+                            `Multiplicamos: ${Math.PI.toFixed(4)} × ${Math.pow(r, 2).toFixed(2)} = ${(Math.PI*Math.pow(r, 2)).toFixed(2)}`,
+                            `Multiplicamos por altura: ${(Math.PI*Math.pow(r, 2)).toFixed(2)} × ${h}`,
+                            `Resultado: V = ${(Math.PI*Math.pow(r, 2)*h).toFixed(2)} unidades³`,
+                            `Área superficial: AS = 2πr(r+h) = ${(2*Math.PI*r*(r+h)).toFixed(2)} unidades²`
+                        ]
+                    };
+                }
+            },
+            cono: {
+                name: 'Cono',
+                icon: 'fas fa-cone',
+                color: '#00D27F',
+                inputs: [
+                    { id: 'radio', label: 'Radio', icon: 'fas fa-circle', unit: 'unidades', default: 5 },
+                    { id: 'altura', label: 'Altura', icon: 'fas fa-mountain', unit: 'unidades', default: 12 }
+                ],
+                formula: 'V = (1/3) × π × r² × h',
+                explanation: 'El volumen de un cono es igual a un tercio del volumen de un cilindro con la misma base y altura. Esto se debe a que un cono "cabe" exactamente tres veces en un cilindro de iguales dimensiones.',
+                calculate: (inputs) => {
+                    const r = parseFloat(inputs.radio);
+                    const h = parseFloat(inputs.altura);
+                    const generatriz = Math.sqrt(Math.pow(r, 2) + Math.pow(h, 2));
+                    
+                    return {
+                        volumen: (1/3) * Math.PI * Math.pow(r, 2) * h,
+                        areaSuperficial: Math.PI * r * (r + generatriz),
+                        steps: [
+                            `Identificamos: radio = ${r}, altura = ${h}`,
+                            `Aplicamos la fórmula: V = (1/3) × π × radio² × altura`,
+                            `Calculamos radio²: ${r}² = ${Math.pow(r, 2).toFixed(2)}`,
+                            `Multiplicamos: (1/3) × ${Math.PI.toFixed(4)} × ${Math.pow(r, 2).toFixed(2)} × ${h}`,
+                            `(1/3) = 0.3333, entonces: 0.3333 × ${Math.PI.toFixed(4)} = ${(0.3333*Math.PI).toFixed(4)}`,
+                            `Continuamos: ${(0.3333*Math.PI).toFixed(4)} × ${Math.pow(r, 2).toFixed(2)} = ${(0.3333*Math.PI*Math.pow(r, 2)).toFixed(2)}`,
+                            `Multiplicamos por altura: ${(0.3333*Math.PI*Math.pow(r, 2)).toFixed(2)} × ${h}`,
+                            `Resultado: V = ${((1/3)*Math.PI*Math.pow(r, 2)*h).toFixed(2)} unidades³`,
+                            `Generatriz: g = √(r² + h²) = √(${r}² + ${h}²) = ${generatriz.toFixed(2)}`,
+                            `Área superficial: AS = πr(r+g) = ${(Math.PI*r*(r+generatriz)).toFixed(2)} unidades²`
+                        ]
+                    };
+                }
+            },
+            piramide: {
+                name: 'Pirámide Cuadrada',
+                icon: 'fas fa-mountain',
+                color: '#8E2DE2',
+                inputs: [
+                    { id: 'lado', label: 'Lado de la base', icon: 'fas fa-square', unit: 'unidades', default: 8 },
+                    { id: 'altura', label: 'Altura', icon: 'fas fa-arrows-alt-v', unit: 'unidades', default: 10 }
+                ],
+                formula: 'V = (1/3) × l² × h',
+                explanation: 'El volumen de una pirámide es igual a un tercio del área de la base por la altura. Esta relación es similar a la del cono, ya que ambas son figuras que se estrechan hacia un vértice.',
+                calculate: (inputs) => {
+                    const l = parseFloat(inputs.lado);
+                    const h = parseFloat(inputs.altura);
+                    const apotema = Math.sqrt(Math.pow(l/2, 2) + Math.pow(h, 2));
+                    
+                    return {
+                        volumen: (1/3) * Math.pow(l, 2) * h,
+                        areaSuperficial: Math.pow(l, 2) + 2 * l * apotema,
+                        steps: [
+                            `Identificamos: lado base = ${l}, altura = ${h}`,
+                            `Aplicamos la fórmula: V = (1/3) × lado² × altura`,
+                            `Calculamos lado²: ${l}² = ${Math.pow(l, 2).toFixed(2)}`,
+                            `Multiplicamos: (1/3) × ${Math.pow(l, 2).toFixed(2)} × ${h}`,
+                            `(1/3) = 0.3333, entonces: 0.3333 × ${Math.pow(l, 2).toFixed(2)} = ${(0.3333*Math.pow(l, 2)).toFixed(2)}`,
+                            `Multiplicamos por altura: ${(0.3333*Math.pow(l, 2)).toFixed(2)} × ${h}`,
+                            `Resultado: V = ${((1/3)*Math.pow(l, 2)*h).toFixed(2)} unidades³`,
+                            `Apotema: a = √[(l/2)² + h²] = √[(${l}/2)² + ${h}²] = √[${Math.pow(l/2, 2).toFixed(2)} + ${Math.pow(h, 2).toFixed(2)}] = ${apotema.toFixed(2)}`,
+                            `Área superficial: AS = l² + 2×l×a = ${(Math.pow(l, 2) + 2*l*apotema).toFixed(2)} unidades²`
+                        ]
+                    };
+                }
+            }
+        };
+
+        // Variables globales
+        let currentFigure = 'cuadrado';
+        let currentSolid = 'cubo';
+        let currentTab = 'areas';
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            // Crear partículas de fondo
+            createParticles();
+            
+            // Mostrar fecha actual
+            const now = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('current-date').textContent = now.toLocaleDateString('es-ES', options);
+            
+            // Inicializar primera figura
+            selectFigure('cuadrado');
+            selectSolid('cubo');
+        });
+
+        // Crear partículas animadas
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Tamaño aleatorio
+                const size = Math.random() * 10 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Posición aleatoria
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Opacidad aleatoria
+                particle.style.opacity = Math.random() * 0.3 + 0.1;
+                
+                // Velocidad de animación aleatoria
+                const duration = Math.random() * 20 + 10;
+                const delay = Math.random() * 5;
+                particle.style.animation = `float ${duration}s infinite linear`;
+                particle.style.animationDelay = `${delay}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Cambiar pestañas
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            // Actualizar botones de pestaña
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Mostrar/ocultar contenido
+            document.getElementById('areas-tab').style.display = 
+                tab === 'areas' ? 'block' : 'none';
+            document.getElementById('volumenes-tab').style.display = 
+                tab === 'volumenes' ? 'block' : 'none';
+            
+            // Actualizar explicación según la pestaña
+            if (tab === 'areas') {
+                selectFigure(currentFigure);
+            } else if (tab === 'volumenes') {
+                selectSolid(currentSolid);
+            }
+        }
+
+        // Seleccionar figura plana
+        function selectFigure(figure) {
+            currentFigure = figure;
+            const figureData = figuresData[figure];
+            
+            // Actualizar tarjetas activas
+            document.querySelectorAll('#areas-tab .figure-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            event.target.closest('.figure-card').classList.add('active');
+            
+            // Actualizar título
+            document.getElementById('figure-title').textContent = figureData.name;
+            
+            // Generar campos de entrada
+            let html = '';
+            figureData.inputs.forEach(input => {
+                html += `
+                    <div class="input-group">
+                        <label>${input.label} <span class="unit-badge">${input.unit}</span></label>
+                        <div class="input-with-icon">
+                            <i class="${input.icon} input-icon"></i>
+                            <input type="number" id="${input.id}" 
+                                   placeholder="Ingresa el valor" 
+                                   step="any" 
+                                   value="${input.default}"
+                                   oninput="updateExplanationFromInputs()">
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('input-fields').innerHTML = html;
+            
+            // Actualizar explicación
+            updateExplanation(figureData);
+            
+            // Ocultar resultados anteriores
+            document.getElementById('results').style.display = 'none';
+        }
+
+        // Seleccionar sólido
+        function selectSolid(solid) {
+            currentSolid = solid;
+            const solidData = solidsData[solid];
+            
+            // Actualizar tarjetas activas
+            document.querySelectorAll('#volumenes-tab .figure-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            event.target.closest('.figure-card').classList.add('active');
+            
+            // Actualizar título
+            document.getElementById('solid-title').textContent = solidData.name;
+            
+            // Generar campos de entrada
+            let html = '';
+            solidData.inputs.forEach(input => {
+                html += `
+                    <div class="input-group">
+                        <label>${input.label} <span class="unit-badge">${input.unit}</span></label>
+                        <div class="input-with-icon">
+                            <i class="${input.icon} input-icon"></i>
+                            <input type="number" id="solid-${input.id}" 
+                                   placeholder="Ingresa el valor" 
+                                   step="any" 
+                                   value="${input.default}"
+                                   oninput="updateSolidExplanationFromInputs()">
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('solid-input-fields').innerHTML = html;
+            
+            // Actualizar explicación
+            updateSolidExplanation(solidData);
+            
+            // Ocultar resultados anteriores
+            document.getElementById('solid-results').style.display = 'none';
+        }
+
+        // Actualizar explicación para figuras planas
+        function updateExplanation(figureData) {
+            // Mostrar fórmula
+            document.getElementById('formula').textContent = figureData.formula;
+            document.getElementById('formula-explanation').innerHTML = 
+                `<p>${figureData.explanation}</p>`;
+            
+            // Mostrar variables
+            updateVariables(figureData);
+            
+            // Mostrar información general
+            document.getElementById('explanation-content').innerHTML = `
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <i class="${figureData.icon}" style="font-size: 60px; color: ${figureData.color}; margin-bottom: 15px;"></i>
+                    <h4 style="color: ${figureData.color};">${figureData.name}</h4>
+                </div>
+                <p style="line-height: 1.6; margin-bottom: 20px;">La fórmula <strong>${figureData.formula}</strong> se utiliza para calcular el área de esta figura.</p>
+                <p style="line-height: 1.6;">${figureData.explanation}</p>
+            `;
+        }
+
+        // Actualizar explicación para sólidos
+        function updateSolidExplanation(solidData) {
+            // Mostrar fórmula
+            document.getElementById('formula').textContent = solidData.formula;
+            document.getElementById('formula-explanation').innerHTML = 
+                `<p>${solidData.explanation}</p>`;
+            
+            // Mostrar variables
+            updateSolidVariables(solidData);
+            
+            // Mostrar información general
+            document.getElementById('explanation-content').innerHTML = `
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <i class="${solidData.icon}" style="font-size: 60px; color: ${solidData.color}; margin-bottom: 15px;"></i>
+                    <h4 style="color: ${solidData.color};">${solidData.name}</h4>
+                </div>
+                <p style="line-height: 1.6; margin-bottom: 20px;">La fórmula <strong>${solidData.formula}</strong> se utiliza para calcular el volumen de este sólido.</p>
+                <p style="line-height: 1.6;">${solidData.explanation}</p>
+            `;
+        }
+
+        // Actualizar variables de figuras
+        function updateVariables(figureData) {
+            let html = '';
+            figureData.inputs.forEach(input => {
+                const value = document.getElementById(input.id) ? 
+                    document.getElementById(input.id).value : input.default;
+                html += `
+                    <div class="variable-card">
+                        <div class="variable-name">${input.label}</div>
+                        <div class="variable-value">${value}</div>
+                        <div style="font-size: 0.8em; color: rgba(255,255,255,0.7);">${input.unit}</div>
+                    </div>
+                `;
+            });
+            document.getElementById('variables-container').innerHTML = html;
+        }
+
+        // Actualizar variables de sólidos
+        function updateSolidVariables(solidData) {
+            let html = '';
+            solidData.inputs.forEach(input => {
+                const value = document.getElementById('solid-' + input.id) ? 
+                    document.getElementById('solid-' + input.id).value : input.default;
+                html += `
+                    <div class="variable-card">
+                        <div class="variable-name">${input.label}</div>
+                        <div class="variable-value">${value}</div>
+                        <div style="font-size: 0.8em; color: rgba(255,255,255,0.7);">${input.unit}</div>
+                    </div>
+                `;
+            });
+            document.getElementById('variables-container').innerHTML = html;
+        }
+
+        // Actualizar explicación cuando cambian los inputs (figuras)
+        function updateExplanationFromInputs() {
+            const figureData = figuresData[currentFigure];
+            updateVariables(figureData);
+        }
+
+        // Actualizar explicación cuando cambian los inputs (sólidos)
+        function updateSolidExplanationFromInputs() {
+            const solidData = solidsData[currentSolid];
+            updateSolidVariables(solidData);
+        }
+
+        // Calcular figura plana
+        function calculate() {
+            const figureData = figuresData[currentFigure];
+            const inputs = {};
+            
+            // Validar y obtener valores
+            let isValid = true;
+            figureData.inputs.forEach(input => {
+                const value = document.getElementById(input.id).value;
+                if (!value || isNaN(value) || parseFloat(value) <= 0) {
+                    alert(`Por favor, ingresa un valor válido mayor que 0 para ${input.label}`);
+                    document.getElementById(input.id).focus();
+                    isValid = false;
+                }
+                inputs[input.id] = value;
+            });
+            
+            if (!isValid) return;
+            
+            // Realizar cálculo
+            const result = figureData.calculate(inputs);
+            
+            // Mostrar resultados
+            let resultsHtml = '';
+            resultsHtml += `
+                <div class="result-item">
+                    <div class="result-label">
+                        <i class="fas fa-vector-square" style="color: var(--accent-color); margin-right: 10px;"></i>
+                        Área
+                    </div>
+                    <div class="result-value">${result.area.toFixed(2)}<span class="result-unit">unidades²</span></div>
+                </div>
+            `;
+            
+            if (result.perimetro !== null) {
+                resultsHtml += `
+                    <div class="result-item">
+                        <div class="result-label">
+                            <i class="fas fa-ruler-combined" style="color: var(--warning-color); margin-right: 10px;"></i>
+                            Perímetro
+                        </div>
+                        <div class="result-value">${result.perimetro.toFixed(2)}<span class="result-unit">unidades</span></div>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('results-content').innerHTML = resultsHtml;
+            document.getElementById('results').style.display = 'block';
+            
+            // Mostrar pasos de cálculo
+            showCalculationSteps(result.steps);
+            
+            // Actualizar variables
+            updateVariables(figureData);
+        }
+
+        // Calcular sólido
+        function calculateSolid() {
+            const solidData = solidsData[currentSolid];
+            const inputs = {};
+            
+            // Validar y obtener valores
+            let isValid = true;
+            solidData.inputs.forEach(input => {
+                const value = document.getElementById('solid-' + input.id).value;
+                if (!value || isNaN(value) || parseFloat(value) <= 0) {
+                    alert(`Por favor, ingresa un valor válido mayor que 0 para ${input.label}`);
+                    document.getElementById('solid-' + input.id).focus();
+                    isValid = false;
+                }
+                inputs[input.id] = value;
+            });
+            
+            if (!isValid) return;
+            
+            // Realizar cálculo
+            const result = solidData.calculate(inputs);
+            
+            // Mostrar resultados
+            let resultsHtml = '';
+            resultsHtml += `
+                <div class="result-item">
+                    <div class="result-label">
+                        <i class="fas fa-weight-hanging" style="color: var(--accent-color); margin-right: 10px;"></i>
+                        Volumen
+                    </div>
+                    <div class="result-value">${result.volumen.toFixed(2)}<span class="result-unit">unidades³</span></div>
+                </div>
+            `;
+            
+            if (result.areaSuperficial !== null) {
+                resultsHtml += `
+                    <div class="result-item">
+                        <div class="result-label">
+                            <i class="fas fa-layer-group" style="color: var(--warning-color); margin-right: 10px;"></i>
+                            Área Superficial
+                        </div>
+                        <div class="result-value">${result.areaSuperficial.toFixed(2)}<span class="result-unit">unidades²</span></div>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('solid-results-content').innerHTML = resultsHtml;
+            document.getElementById('solid-results').style.display = 'block';
+            
+            // Mostrar pasos de cálculo
+            showCalculationSteps(result.steps);
+            
+            // Actualizar variables
+            updateSolidVariables(solidData);
+        }
+
+        // Mostrar pasos de cálculo
+        function showCalculationSteps(steps) {
+            let stepsHtml = '<h4 style="color: var(--accent-color); margin-bottom: 20px;"><i class="fas fa-list-ol"></i> Proceso de Cálculo</h4>';
+            
+            steps.forEach((step, index) => {
+                stepsHtml += `
+                    <div style="margin-bottom: 15px; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 8px; border-left: 3px solid var(--accent-color);">
+                        <strong>Paso ${index + 1}:</strong> ${step}
+                    </div>
+                `;
+            });
+            
+            document.getElementById('calculation-steps').innerHTML = stepsHtml;
+        }
+    </script>
+</body>
+</html>
